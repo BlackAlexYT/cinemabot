@@ -13,6 +13,9 @@ from fake_useragent import UserAgent
 from loguru import logger
 from typing import Any
 
+os.makedirs("resources", exist_ok=True)
+os.makedirs("logs", exist_ok=True)
+
 logger.add("logs/messages.log", format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {message}", rotation="10 MB",
            compression="zip")
 
