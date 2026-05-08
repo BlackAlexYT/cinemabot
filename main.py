@@ -21,7 +21,6 @@ logger.add("logs/messages.log", format="{time:YYYY-MM-DD HH:mm:ss} | {level} | {
 
 bot = Bot(token=os.environ['BOT_TOKEN'])
 hdrezka_site = 'https://hello-rezka.tv/'
-proxy_url = 'http://user288503:ef2bp9@2.56.113.240:8890'
 btn_history = KeyboardButton(text='📜 История')
 btn_stats = KeyboardButton(text='📊 Статистика')
 btn_help = KeyboardButton(text='🆘 Помощь')
@@ -82,7 +81,7 @@ def parse_html(html_content):
 
 
 async def get_html(search_url, session: aiohttp.ClientSession):
-    async with session.get(search_url, headers=headers, proxy=proxy_url) as resp:
+    async with session.get(search_url, headers=headers) as resp:
         resp_text = await resp.text()
         return resp_text
 
